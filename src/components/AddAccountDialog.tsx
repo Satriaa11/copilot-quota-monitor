@@ -47,7 +47,7 @@ export function AddAccountDialog({ open, onOpenChange }: Props) {
         <DialogHeader>
           <DialogTitle>Tambah Akun GitHub</DialogTitle>
           <DialogDescription>
-            Masukkan nama akun dan Classic PAT dengan scope <code className="text-blue-400">copilot</code> dan <code className="text-blue-400">read:user</code>.
+            Masukkan nama akun dan Classic PAT dengan scope <code className="font-mono bg-paper-darker px-1 text-ink">copilot</code> dan <code className="font-mono bg-paper-darker px-1 text-ink">read:user</code>.
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4 mt-2">
@@ -73,12 +73,12 @@ export function AddAccountDialog({ open, onOpenChange }: Props) {
               disabled={loading}
               autoComplete="off"
             />
-            <p className="text-xs text-zinc-500">
+            <p className="font-mono text-[10px] text-ink/50">
               Buat di: GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic)
             </p>
           </div>
           {error && (
-            <p className="text-sm text-red-400 bg-red-900/20 border border-red-900/50 rounded px-3 py-2">
+            <p className="font-mono text-sm text-primary border border-primary/30 bg-primary/5 px-3 py-2">
               {error}
             </p>
           )}

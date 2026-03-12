@@ -19,20 +19,25 @@ export function MasterPasswordGate() {
   }
 
   return (
-    <div className="min-h-screen bg-zinc-950 flex items-center justify-center p-4">
-      <div className="w-full max-w-sm">
-        <div className="flex flex-col items-center gap-4 mb-8">
-          <div className="w-14 h-14 rounded-2xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center">
-            <KeyRound className="h-7 w-7 text-blue-400" />
+    <div className="min-h-screen bg-background-light flex items-center justify-center p-4">
+      <div className="w-full max-w-sm border-2 border-ink p-8">
+        <div className="text-center mb-8 border-b-2 border-ink pb-4">
+          <h1 className="font-display text-3xl font-black uppercase tracking-tighter">The Copilot Monitor</h1>
+          <p className="font-mono text-[10px] uppercase text-ink/50 mt-1">Secure Access Protocol</p>
+        </div>
+
+        <div className="mb-6">
+          <div className="flex items-center gap-2 mb-1">
+            <KeyRound className="h-4 w-4 text-ink" />
+            <h2 className="font-display font-bold text-lg uppercase">
+              {isFirstTime ? 'Initialize Vault' : 'Authenticate'}
+            </h2>
           </div>
-          <div className="text-center">
-            <h1 className="text-xl font-semibold text-zinc-100">Copilot Quota Monitor</h1>
-            <p className="text-sm text-zinc-500 mt-1">
-              {isFirstTime
-                ? 'Buat master password untuk mengenkripsi token GitHub kamu.'
-                : 'Masukkan master password untuk mendekripsi token tersimpan.'}
-            </p>
-          </div>
+          <p className="font-body italic text-sm text-ink/60">
+            {isFirstTime
+              ? 'Buat master password untuk mengenkripsi token GitHub kamu.'
+              : 'Masukkan master password untuk mendekripsi token tersimpan.'}
+          </p>
         </div>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
@@ -53,21 +58,25 @@ export function MasterPasswordGate() {
               <button
                 type="button"
                 onClick={() => setShowPassword(v => !v)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-ink/40 hover:text-ink"
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
             </div>
             {isFirstTime && (
-              <p className="text-xs text-zinc-600">
+              <p className="font-mono text-[10px] text-ink/50 leading-relaxed">
                 Password ini digunakan untuk mengenkripsi token dengan AES-GCM di browser kamu. Tidak disimpan ke server manapun.
               </p>
             )}
           </div>
-          <Button type="submit" disabled={password.trim().length < 4}>
+          <Button type="submit" disabled={password.trim().length < 4} className="w-full">
             {isFirstTime ? 'Mulai' : 'Masuk'}
           </Button>
         </form>
+
+        <p className="font-mono text-[9px] uppercase text-ink/30 text-center mt-6 tracking-widest">
+          Auth: AES-GCM-256 · Local Storage Only
+        </p>
       </div>
     </div>
   )
