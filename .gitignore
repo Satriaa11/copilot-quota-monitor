@@ -23,8 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 
-# Design assets & screenshots (local only)
-ui/
-*.png
-*.jpg
-*.jpeg
+# Design assets & screenshots (local only, root-level only)
+/ui/
+/*.png
+/*.jpg
+/*.jpeg
