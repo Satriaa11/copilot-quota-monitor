@@ -1,73 +1,133 @@
-# React + TypeScript + Vite
+# The Copilot Monitor
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> **v1.0.0** — Multi-account GitHub Copilot quota tracker with encrypted local storage.
 
-Currently, two official plugins are available:
+A browser-based dashboard for monitoring GitHub Copilot quota usage across multiple accounts. Tokens are encrypted in-browser with AES-GCM-256 and never leave your device.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Multi-account dashboard** — Add and track multiple GitHub accounts simultaneously
+- **Quota utilization** — Real-time view of premium interactions, completions, and chat usage
+- **Fleet overview** — Aggregate summary across all accounts with burn rate analysis
+- **Usage history** — Historical billing data per account per month
+- **Projections** — Forecast quota exhaustion based on current usage trend
+- **Compare** — Side-by-side account comparison
+- **Local encryption** — GitHub tokens encrypted with AES-GCM-256 via WebCrypto API, stored in IndexedDB, never sent to any server
+- **Master password gate** — All data unlocked on the client side only
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Tech Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Layer | Library |
+|---|---|
+| Framework | React 19 + TypeScript + Vite |
+| Styling | Tailwind CSS v4 |
+| UI Primitives | Radix UI + shadcn-style components |
+| Charts | Recharts |
+| Data Fetching | TanStack Query v5 |
+| State | Zustand v5 |
+| Storage | IndexedDB (`idb`) |
+| Crypto | WebCrypto API (AES-GCM-256) |
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18+
+- A GitHub Personal Access Token with `copilot` scope
+
+### Install & Run
+
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open [http://localhost:5173](http://localhost:5173).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Build
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run build
+npm run preview
 ```
+
+---
+
+## Usage
+
+1. **First launch** — Set a master password (min. 4 characters). This is used to derive the encryption key for your tokens.
+2. **Add account** — Click **Add Account**, enter a label and your GitHub token.
+3. **View dashboard** — Quota status per account is fetched and displayed automatically.
+4. Navigate between **History**, **Fleet**, **Projections**, and **Compare** pages from the top nav.
+
+> **Note:** The master password is never stored. If you clear browser storage or forget the password, you will need to re-add your accounts.
+
+---
+
+## Security
+
+- Tokens are encrypted with **AES-GCM-256** using a key derived from your master password via WebCrypto.
+- Encrypted tokens are stored in **IndexedDB** (local to your browser).
+- All GitHub API calls are made directly from your browser — no backend server is involved.
+- The `/proxy/github` route in `github.ts` should be pointed to a local reverse proxy (e.g. Vite dev proxy or nginx) to avoid CORS issues with Copilot internal endpoints.
+
+---
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── ui/               # Base UI primitives (button, dialog, input, label)
+│   ├── AccountCard.tsx
+│   ├── AddAccountDialog.tsx
+│   ├── BurnRatePanel.tsx
+│   ├── ComparePage.tsx
+│   ├── Dashboard.tsx
+│   ├── FleetPage.tsx
+│   ├── FleetSummaryPanel.tsx
+│   ├── HistoryPage.tsx
+│   ├── MasterPasswordGate.tsx
+│   ├── ModelUsagePanel.tsx
+│   └── ProjectionsPage.tsx
+├── hooks/
+│   ├── useCopilotQuota.ts
+│   ├── useFleetSummary.ts
+│   ├── useHistory.ts
+│   ├── useMeteredUsage.ts
+│   └── useProjections.ts
+├── lib/
+│   ├── crypto.ts         # AES-GCM encrypt/decrypt
+│   ├── db.ts             # IndexedDB schema
+│   ├── github.ts         # GitHub API client
+│   └── utils.ts
+├── store/
+│   └── accounts.ts       # Zustand store
+└── types/
+    └── index.ts
+```
+
+---
+
+## Changelog
+
+### v1.0.0
+- Initial release
+- Multi-account quota dashboard
+- Fleet monitoring with burn rate and model usage panels
+- Historical usage view (monthly)
+- Quota projections and account comparison pages
+- AES-GCM-256 local token encryption
+- Newspaper-style UI design
+
+---
+
+## License
+
+Private. All rights reserved.

@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Design assets & screenshots (local only, root-level only)
+/ui/
+/*.png
+/*.jpg
+/*.jpeg

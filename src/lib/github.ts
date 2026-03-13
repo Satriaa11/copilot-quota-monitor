@@ -53,3 +53,19 @@ export async function fetchPremiumRequestUsage(token: string, username: string):
   if (!res.ok) return null
   return res.json() as Promise<PremiumRequestUsage>
 }
+
+export async function fetchHistoricalPremiumUsage(
+  token: string,
+  username: string,
+  year: number,
+  month: number,
+): Promise<PremiumRequestUsage | null> {
+  const params = new URLSearchParams({ year: String(year), month: String(month) })
+  const res = await fetch(
+    `${GITHUB_PROXY}/users/${username}/settings/billing/premium_request/usage?${params}`,
+    { headers: makeHeaders(token) }
+  )
+  if (res.status === 404 || res.status === 422) return null
+  if (!res.ok) return null
+  return res.json() as Promise<PremiumRequestUsage>
+}

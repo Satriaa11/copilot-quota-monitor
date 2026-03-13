@@ -25,6 +25,7 @@ export interface CopilotInternalUser {
 }
 
 export interface UsageItem {
+  day?: number
   product: string
   sku: string
   model: string
